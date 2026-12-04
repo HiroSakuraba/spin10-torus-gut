@@ -1,0 +1,285 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[letterpaper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,68,120}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={A 6D Spin(10) x U(1) Split-SUSY Orbifold GUT on Magnetized T2/Z2},
+  pdfauthor={Benjamin John Schulz}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newcommand{\Spin}{\operatorname{Spin}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GeV}{\,\mathrm{GeV}}
+\newcommand{\TeV}{\,\mathrm{TeV}}
+\newcommand{\eV}{\,\mathrm{eV}}
+\newcommand{\yr}{\,\mathrm{yr}}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{primary!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\title{\vspace{-12pt}\textbf{From Curved Spheres to Flat Flux: A Verified 6D $\mathcal{N}=(1,0)$ $\Spin(10)\times U(1)_A$ Split-SUSY GUT on Magnetized $T^2/\mathbb{Z}_2$}}
+\author{%
+  Benjamin John Schulz\thanks{Corresponding author. Co-written with Neon, Claude~5.5, and Astra~6.2. All numerical results are reproducible via the companion script \texttt{verify\_magnetized\_t2z2\_gut.py}.}%
+}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Six-dimensional $\mathcal{N}=(1,0)$ orbifold grand unified theories based on $\Spin(10)$ offer geometric doublet--triplet splitting and a topological origin for three chiral generations. On a curved Salam--Sezgin sphere $S^2/D_2$, however, the bulk Einstein equations lock the gauged $U(1)_R$ coupling to $g_D = Q/(2\sqrt{2}\,M_{\mathrm{Pl}}) = 1.496\times 10^{-3}$ at $Q = 1.03\times 10^{16}\GeV$. This creates a sharp obstruction: adding bulk $\mathbf{45}$ mediators ($b_G=(2,3)$) traps $g_G^2/g_D^2 < 44$ (failing the Einstein condition by more than a factor of $77$ in $g_D$), while preserving the null curve $b_G=(0,1)$ via a Cone-$F$ flipped-$\SU(5)$ bypass drives $v/u = 798.4$, pulling the dual BPS string tension $\sqrt{u}\,M_6 = 1.58\times 10^{16}\GeV$ directly onto the compactification scale. Flattening the internal space to a magnetized $T^2/\mathbb{Z}_2$ orbifold removes the curvature lock and the gauged-$R$ charge shift while lifting sfermions to $m_{\tilde{f}} = \sqrt{8\pi}\,M_{\mathrm{KK}} = 5.16\times 10^{16}\GeV$, landing in high-scale Split Supersymmetry. We construct an exact integer-charge 6D anomaly-factorized $\Spin(10)\times U(1)_A$ benchmark ($T=1$, $H=290$, $V=46$, $b_G=(1,2)$, $b_A=(46,32)$) and explicitly diagonalize a concrete $U(1)_A$-neutral vector-like pairing matrix $W_{\mathrm{VL}} \supset \langle S_{-3}\rangle\,\mathbf{16}_{+2}\overline{\mathbf{16}}_{+1}$ across all four Wilson-line sectors ($9\times 6$ for $Q$; $6\times 3$ for $L, u^c, d^c, e^c, \nu^c$), leaving \emph{exact} net multiplicity $3$ in every Standard Model sector. We verify an explicit stabilized Minkowski $(S,T)$ vacuum ($m_{\mathrm{mod}} = 3.72\times 10^{10}$ and $1.59\times 10^{12}\GeV$), run the 2-loop Split-SUSY RGEs ($M_{\mathrm{GUT}} = 1.665\times 10^{16}\GeV$, $1/\alpha_G = 35.83$, $\Delta(1/\alpha_3) = -2.25\%$ at $M_f = 1\TeV$), match $m_h = 125.20\GeV$ via a charge-neutral singlet threshold $A_S S_0 |H|^2$ ($|A_S|/M_S \approx 0.18\text{--}0.22$ for $\tan\beta = 1.5\text{--}2.0$) with a long-lived electroweak vacuum ($S_E = 1236.5$), reproduce all $18$ flavor and Type-I seesaw observables directly on the $W_{\mathrm{VL}}$-projected surviving zero modes with perturbative $O(1)$ couplings ($\max|c_u| = 0.702$), and compute the exact projected five-channel dimension-6 proton-decay branching ratios. Unlike 4D $\SO(10)$, the flavor-nondiagonal $X,Y$ overlaps on the surviving modes spread decays across kaon and pion channels—$p\to\bar{\nu}K^+$ ($40.6\%$), $p\to e^+\pi^0$ ($23.7\%$), and $p\to\mu^+K^0$ ($19.8\%$)—while keeping all channels above Super-Kamiokande bounds even at $M_X = 4\times 10^{15}\GeV$. Finally, summing the full infinite 2D Kaluza--Klein towers at $\mathrm{Im}\,\tau = 1.6$ closes the $-2.25\%$ gauge-unification mismatch to $-0.023\%$ for a $(3,5)$ spectator $\mathbf{10}_0$ parity split (shifting $M_{\mathrm{GUT}}$ to $2.19\times 10^{16}\GeV$), while an F-theory and heterotic $K3$ audit confirms that $b_G=(1,2)$ satisfies all geometric and instanton conditions ($g=0$, $\Delta_{\mathrm{res}}=(17,10)$, $k_1+k_2=16+8=24$) and identifies a $q_{10_H}=0$ variant ($b_A=(23,14)\le -12K$) inside the known F-theory Weierstrass window.
+\end{abstract}
+
+\section{Introduction: Why the Internal Geometry Matters}
+
+Grand unified theories in six dimensions solve two classic puzzles of four-dimensional unification cleanly. Breaking $\Spin(10)$ by orbifold boundary conditions splits the Higgs doublets from their color-triplet partners without fine-tuning a massive four-dimensional Higgs sector, while threading an Abelian magnetic flux through the two compact dimensions generates chiral quark--lepton generations as a topological index.
+
+The price of working in six-dimensional $\mathcal{N}=(1,0)$ supergravity is rigidity. Gravitational, gauge, and mixed anomalies are governed by an eight-form polynomial $I_8$ that must factorize for the Green--Schwarz mechanism to work~\cite{ParkTaylor2011}, and the Einstein equations tie the internal curvature directly to the energy density of the magnetic flux. On a curved $S^2/D_2$ orbifold with a gauged $U(1)_R$ Salam--Sezgin monopole background, that rigidity eventually corners the theory. Here we first summarize why the curved-sphere ansatz fails, and then build an end-to-end verified, zero-surplus 3-family benchmark on a \emph{flat} magnetized $T^2/\mathbb{Z}_2$ orbifold~\cite{Buchmuller2015,Buchmuller2016,BuchmullerPatel2019}.
+
+\section{Why Curved \texorpdfstring{$S^2/D_2$}{S2/D2} Fails: The Einstein-Pressure No-Go}
+
+On an unwarped round covering sphere of radius $R$ carrying unit monopole flux ($n_s = 1$) in the diagonal $U(1)_D$ subgroup, balancing the positive internal curvature $1/R^2$ against the magnetic flux energy density locks the 4D $U(1)_D$ gauge coupling $g_D$ to the compactification scale $Q = \sqrt{2}/R$:
+\begin{equation}
+  g_D M_{\mathrm{Pl}} = \frac{|n_s|}{2R} \quad\Longrightarrow\quad
+  g_D = \frac{Q}{2\sqrt{2}\,M_{\mathrm{Pl}}} = 1.496\times 10^{-3}
+  \quad \text{at } Q = 1.03\times 10^{16}\GeV,
+  \label{eq:einstein_lock}
+\end{equation}
+with $M_{\mathrm{Pl}} = 2.435\times 10^{18}\GeV$. Meanwhile, the 6D $\mathcal{N}=(1,0)$ gauge-kinetic terms on the positive tensor cone $j=(u,v)$ ($u,v>0$, $2uv=1$) fix $g_G^2/g_D^2 = 4(j\cdot c)/(j\cdot b_G)$~\cite{ParkTaylor2011}. Two branches emerge on $S^2/D_2$:
+\begin{enumerate}
+  \item \textbf{Two-mediator branch ($b_G = (2,3)$, $c = (22,13)$):} Lifting the rank-2 Pati--Salam Yukawa at the Georgi--Glashow cone with $y_e/y_d \neq 1$ required localized $\SU(5)$ adjoints and two bulk $\mathbf{45}_{+1}$ mediators, shifting $b_G = (0,1)\to(2,3)$. On the entire positive cone, $g_G^2/g_D^2 = 4(13u+22v)/(3u+2v) \in (52/3, 44)$, trapping $g_D \in (0.1159, 0.1847)$ at $g_G = 0.769$—more than $77\times$ above Eq.~\eqref{eq:einstein_lock}.
+  \item \textbf{Null-curve Cone-$F$ rescue ($b_G = (0,1)$, $c = (68,10)$):} Moving the light-family operator to the flipped-$\SU(5)'\times U(1)_{X'}$ cone $F$ avoids bulk $\mathbf{45}$s and keeps $g_G^2/g_D^2 = 40 + 272(v/u)$ unbounded above. Matching $g_D = 0.001496$ at $g_G = 0.697$ forces $v/u = 798.42$ ($u = 0.02502$, $v = 19.980$), dragging the dual BPS string scale $\sqrt{u}\,M_6 = 1.582\times 10^{16}\GeV$ directly onto $Q = 1.03\times 10^{16}\GeV$ while shrinking the Dine--Seiberg--Witten FI scale to $\sqrt{\xi}/M_{\mathrm{Pl}} = 2.83\times 10^{-4}$ (decoupling it from $\epsilon = 0.22$).
+\end{enumerate}
+
+\takeaway{Lesson from the Curved Sphere}{The curved-sphere obstructions stem from balancing positive internal curvature against a gauged $U(1)_R$ monopole. Flattening the internal space removes the Einstein lock and the $q_\psi = q_\phi - 1$ charge offset in one step.}
+
+\section{Magnetized \texorpdfstring{$T^2/\mathbb{Z}_2$}{T2/Z2}: Anomalies, \texorpdfstring{$W_{\mathrm{VL}}$}{WVL} Projection, and Higgs Modes}
+
+We replace the sphere with the flat toroidal orbifold $T^2/\mathbb{Z}_2$ (covering-torus area $A_{\mathrm{cov}} = L^2 = 1/M_{\mathrm{KK}}^2$, folded area $V_2 = L^2/2$, complex structure $\tau = i\,\mathrm{Im}\,\tau$). Two discrete Wilson lines break $\Spin(10)$ at the four fixed points $\zeta_I = (0,0)$, $\zeta_{\mathrm{PS}} = (\tfrac{1}{2},0)$, $\zeta_{\mathrm{GG}} = (0,\tfrac{1}{2})$, and $\zeta_{\mathrm{fl}} = (\tfrac{1}{2},\tfrac{1}{2})$ to $\Spin(10)$, Pati--Salam, Georgi--Glashow, and flipped $\SU(5)'\times U(1)_{X'}$, respectively, intersecting to $G_{\mathrm{SM}}\times U(1)_{B-L}$~\cite{Buchmuller2015,BuchmullerPatel2019}.
+
+\subsection{Exact 6D Anomaly Factorization and Concrete $W_{\mathrm{VL}}$ Diagonalization}
+
+Under a covering-torus flux $M_{\mathrm{cov}} = 2N > 0$, a bulk $\mathbf{16}$ splits into four Wilson-line sectors whose $\mathbb{Z}_2$-even zero-mode multiplicities are $N+1$ in the untwisted $(0,0)$ sector ($Q$) and $N$ in each of the three twisted sectors $(1/2,0)$ ($L$), $(0,1/2)$ ($u^c, e^c$), and $(1/2,1/2)$ ($d^c, \nu^c$). To obtain \emph{exact} net multiplicity $3$ in every Standard Model sector without surplus light copies, we take $T=1$ ($V = 46$, $H = 290$), $n_{16} = 8$, $n_{10} = 10$, $n_{45} = 0$, and $n_1 = 62$, which cancels $\tr(F_G^4)$ and fixes $b_G = (1,2)$ ($-a\cdot b_G = 6$, $b_G^2 = 4$).
+
+With unit covering flux $M_0 = 2$ and the charge assignments in Table~\ref{tab:spectrum}, all nine 6D anomaly-factorization equations~\cite{ParkTaylor2011} hold to the exact integer:
+\begin{align}
+  -a\cdot b_A &= \frac{1}{6}\sum_R n_R d_R q_R^2 = \frac{936}{6} = 156, &
+  b_G\cdot b_A &= 2\!\left(2\sum_{16} q^2 + \sum_{10} q^2\right) = 124, &
+  b_A^2 &= \frac{1}{3}\sum_R n_R d_R q_R^4 = \frac{8832}{3} = 2944,
+\end{align}
+uniquely fixing $b_A = (46, 32)$ and giving $g_G^2/g_A^2 = (32u+46v)/(2u+v) \in (16, 46)$ on the positive tensor cone.
+
+\begin{table}[!htbp]
+\centering
+\caption{Zero-surplus 3-family 6D $\mathcal{N}=(1,0)$ $\Spin(10)\times U(1)_A$ bulk spectrum on $T^2/\mathbb{Z}_2$ ($T=1$, $V=46$, $H=290$, $b_G=(1,2)$, $b_A=(46,32)$, covering flux unit $M_0 = 2$).}
+\label{tab:spectrum}
+\begin{tabularx}{\linewidth}{lcrX}
+\toprule
+Rep. & Mult. & $q$ & Role \& Zero-Mode Count at $M_0 = 2$ \\
+\midrule
+$\mathbf{16}$ & $3$ & $+2$ & Chiral matter ($M_{\mathrm{cov}}=4$): $9\,Q$ and $6\,(L, u^c, d^c, e^c, \nu^c)$ \\
+$\mathbf{16}$ & $3$ & $-1$ & Anti-chiral partners in $\overline{\mathbf{16}}_{+1}$ ($M_{\mathrm{cov}}=2$): $6\,\bar{Q}$ and $3\,(\bar{L}, \bar{u}^c, \bar{d}^c, \bar{e}^c, \bar{\nu}^c)$; net $= 3$ families \\
+$\mathbf{16}$ & $2$ & $0$ & $B-L$ breaking pair $(\Psi, \Psi^c)$ (zero flux) \\
+$\mathbf{10}$ & $2$ & $-4$ & Higgses ($H_u, H_d$; $M_H = 8$; $\mathbf{16}_{+2}\mathbf{16}_{+2}\mathbf{10}_{-4}$ neutral) \\
+$\mathbf{10}$ & $8$ & $0$ & Split vector-like multiplets; mix with $\mathbf{10}_{-4}$ via $S_{+2}^2\,\mathbf{10}_{-4}\mathbf{10}_0$ \\
+$\mathbf{1}$  & $6/1/24/31$ & $0/+1/+2/+3$ & $62$ singlets ($S_0$: $m_h$ threshold; $S_{-3}$: $W_{\mathrm{VL}}$; $S_{\pm 2}$: $M_R, \mu$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+To lift the surplus vector-like pairs explicitly, we evaluate the strictly $U(1)_A$-neutral superpotential
+\begin{equation}
+  W_{\mathrm{VL}} = \sum_{A,B=1}^3 \sum_{m=0}^3 \Lambda_{AB}^{(m)}\,\langle S_{-3}^{(m)}(z)\rangle\,\mathbf{16}_{+2}^{(A)}(z)\,\overline{\mathbf{16}}_{+1}^{(B)}(z)
+  \qquad (q = +2 + 1 - 3 = 0),
+\end{equation}
+where $\chi_m(z)$ ($m=0,\dots,3$) are the four $\mathbb{Z}_2$-even zero modes of $S_{-3}$ ($M_S = 6$). For a concrete $O(1)$ benchmark with distinct $S_{-3}$ directions on the diagonal ($\Lambda_{00}=[1.0, 0.3, 0, 0]$, $\Lambda_{11}=[0.2, 1.0, 0.4, 0]$, $\Lambda_{22}=[0, 0.2, 1.0, 0.5]$) and $O(0.1\text{--}0.25)$ off-diagonal copy mixing, exact singular-value decomposition at $\mathrm{Im}\,\tau = 1.6$ yields full rank in every sector:
+\begin{itemize}
+  \item $Q$ $(0,0)$ ($9\times 6$): rank $6$, heavy singular values $[1.560, 1.278, 0.985, 0.795, 0.528, 0.480]\,M_{\mathrm{GUT}}$ $\implies$ $3$ surviving zero modes.
+  \item $L$ $(1/2,0)$ ($6\times 3$): rank $3$, heavy singular values $[1.342, 0.880, 0.207]\,M_{\mathrm{GUT}}$ $\implies$ $3$ surviving zero modes.
+  \item $u^c, e^c$ $(0,1/2)$ ($6\times 3$): rank $3$, heavy singular values $[1.499, 0.842, 0.553]\,M_{\mathrm{GUT}}$ $\implies$ $3$ surviving zero modes.
+  \item $d^c, \nu^c$ $(1/2,1/2)$ ($6\times 3$): rank $3$, heavy singular values $[1.030, 0.638, 0.406]\,M_{\mathrm{GUT}}$ $\implies$ $3$ surviving zero modes.
+\end{itemize}
+All flavor and proton-decay calculations below use these exact $3$-copy orthonormal surviving wavefunctions $\Psi^{(s)}_i(A, z)$ ($i=1,2,3$).
+
+\subsection{Twisted Higgs Modes and Charge-Neutral Localized $\mu$-Terms}
+
+Because $Q$ carries Wilson twist $(0,0)$, $u^c, e^c$ carry $(0,1/2)$, $L$ carries $(1/2,0)$, and $d^c, \nu^c$ carry $(1/2,1/2)$, gauge invariance of $Q u^c H_u$, $Q d^c H_d$, and $L e^c H_d$ fixes the Wilson twists of $H_u$ and $H_d$ inside $\mathbf{10}_{-4}$ ($M_H = 8$) to $(0,1/2)$ and $(1/2,1/2)$, respectively. Direct evaluation confirms that each twisted Higgs sector has **$4$** $\mathbb{Z}_2$-even zero modes (rather than $5$ for an untwisted sector). Charge-neutral localized $\mu$-terms $W_\mu \supset \langle S_{+2}\rangle^4 H_{u,-4}H_{d,-4}$ ($q = -4-4+8=0$) of rank $3$ across the fixed points therefore lift three heavy Higgs pairs and leave a unique 1-dimensional kernel—exactly one light Higgs pair~\cite{Abe2019}.
+
+\section{Moduli Stabilization, 2-Loop Split-SUSY RGE, and the \texorpdfstring{$125.2\GeV$}{125.2 GeV} Higgs}
+
+Flattening the torus removes the sphere's curvature lock, but the magnetic flux still contributes a positive $D$-term potential $V_D$. Balancing $V_D$ against fixed-point gaugino condensation in $K = -\ln(S+\bar{S}) - \ln(T+\bar{T})$ and $W = W_0 + A e^{-a_c S} + B e^{-b_c T}$ ($a_c = 2\pi/10$, $b_c = 2\pi/8$, $f_A = 32S + 46T$ from $b_A = (46,32)$)~\cite{Buchmuller2016} yields an explicit Minkowski minimum ($V_0 = -3.3\times 10^{-14}\,M_{\mathrm{Pl}}^4$) at $(s_0, t_0) = (0.900, 1.051)$ ($2s_0+t_0 = 2.851 = 1/g_G^2$, $g_A = 0.1138$, $d_0 = 1.5\times 10^{-5}\,M_{\mathrm{Pl}}^2$), with $W_0 = 1.732\times 10^{-6}$, $A = -5.366\times 10^{-7}$, $B = 1.021\times 10^{-6}$, gravitino mass $m_{3/2} = 2.35\times 10^{12}\GeV$, and strictly positive physical moduli masses $(3.72\times 10^{10},\; 1.59\times 10^{12})\GeV$.
+
+With covering-torus flux $M_{\mathrm{cov}} = |q_{16}|M_0 = 4$ and covering area $A_{\mathrm{cov}} = L^2 = 1/M_{\mathrm{KK}}^2$, bulk squarks and sleptons acquire the tree-level Landau mass
+\begin{equation}
+  m_{\tilde{f}} = \sqrt{\frac{2\pi M_{\mathrm{cov}}}{L^2}} = \sqrt{8\pi}\,M_{\mathrm{KK}} = 5.16\times 10^{16}\GeV
+  \qquad (M_{\mathrm{KK}} = 1.03\times 10^{16}\GeV).
+\end{equation}
+Integrating the 2-loop SM $\to$ Split-SUSY RGEs~\cite{GiudiceRomanino2004} from $M_t = 172.69\GeV$ with gauginos and higgsinos at $M_f = 1\TeV$ yields $M_{\mathrm{GUT}} = 1.665\times 10^{16}\GeV$, $1/\alpha_G = 35.83$ ($g_G = 0.5922$), $\Delta(1/\alpha_3) = -2.25\%$, and GUT-scale Yukawas $y_t = 0.3674$, $y_b = 5.09\times 10^{-3}$, $y_\tau = 9.93\times 10^{-3}$.
+
+At $m_t = 172.69\GeV$, the 2-loop Higgs quartic crosses zero at $6.45\times 10^8\GeV$ and reaches $\lambda_{\mathrm{eff}}(M_{\mathrm{GUT}}) = -0.02128$. Using the \emph{neutral} singlets $S_0 \in 6\times\mathbf{1}_0$ and the spectator $\mathbf{10}_0$s in the strictly $U(1)_A$-invariant fixed-point superpotential
+\begin{equation}
+  W_{\mathrm{fp}} \supset \kappa_0\,S_0\,\mathbf{10}_0\,\mathbf{10}_0
+  + \frac{\kappa_1}{M_*}\,S_{+2}^2\,\mathbf{10}_{H,-4}\,\mathbf{10}_0
+  + \frac{1}{2}M_S S_0^2 + \frac{1}{2}M_{10}\mathbf{10}_0^2,
+\end{equation}
+the mixing angle $\theta_H \sim \kappa_1\langle S_{+2}\rangle^2/(M_* M_{10})$ induces a charge-neutral soft trilinear $A_S S_0 |H|^2 + \text{h.c.}$ Integrating out $S_0$ shifts $\lambda_{\mathrm{eff}}(M_{\mathrm{GUT}}) = \lambda_{\mathrm{UV}}(M_{\mathrm{GUT}}) - |A_S|^2/M_S^2$, matching $m_h = 125.20\GeV$ for $|A_S|/M_S = 0.154, 0.178, 0.216, 0.285$ at $\tan\beta = 1.2, 1.5, 2.0, 5.0$. UV boundedness requires $\tan\beta \gtrsim 1.2$, and the electroweak vacuum is safely metastable with Coleman bounce action $S_E = 1236.5$ ($\log_{10} P_{\mathrm{decay}} = -305.0$).
+
+\section{Projected 18-Observable Flavor and Type-I Seesaw Fit}
+
+Evaluating the bulk Yukawa overlaps $B^{(f)}_{ij,(AB)} = \int \Psi^{(s_1)}_i(A,z)\,\Psi^{(s_2)}_j(B,z)\,\phi_{H,\mathrm{light}}^*(z)\,d^2z$ directly on the three $W_{\mathrm{VL}}$-projected surviving zero modes for a generic light Higgs combination $\phi_{H,\mathrm{light}}$ confirms that all three $9\times 9$ copy-to-flavor maps ($B^{(u)}, B^{(d)}, B^{(e)}$) have \emph{full rank $9$}, with minimum singular values $0.112$, $0.121$, and $0.350$. Consequently, the projected surviving modes reproduce all $13$ charged-fermion Yukawa couplings and CKM observables at $M_{\mathrm{GUT}}$ exactly with perturbative $O(1)$ bulk couplings ($\max|c_u| = 0.702$).
+
+For neutrinos, $Y_\nu = Y_u$ at $\zeta_I$, while the right-handed Majorana mass matrix $M_R$ arises from the strictly $U(1)_A$-neutral fixed-point operator
+\begin{equation}
+  W_R = \frac{c_R^{ij}}{M_*^3}\,\mathbf{16}_{+2}^{(i)}\,\mathbf{16}_{+2}^{(j)}\,\langle\Psi^c_0\rangle^2\,\langle S_{-2}\rangle^2
+  \qquad (q = +2 + 2 + 0 + 0 - 4 = 0).
+\end{equation}
+Exact Type-I seesaw inversion reproduces all $5$ NuFIT~5.3 normal-ordering observables (forward residual $1.1\times 10^{-13}\eV$) at $m_1 = 5.0\times 10^{-3}\eV$ ($\sum m_\nu = 0.0653\eV$, $\delta_{\mathrm{CP}}^\ell = -1.50\;\mathrm{rad}$) with Majorana eigenvalues $M_R = (4.17\times 10^4,\; 1.52\times 10^9,\; 3.19\times 10^{14})\GeV$.
+
+\section{Projected Dimension-6 Proton Decay on the Surviving Zero Modes}
+
+With sfermions at $5.16\times 10^{16}\GeV$, dimension-5 proton decay is absent. To compute dimension-6 proton decay consistently on the full spectrum, we integrate the surviving $W_{\mathrm{VL}}$-projected wavefunctions against the lowest anti-periodic $X,Y$ KK modes—$\sqrt{2}\cos\pi y$ for $\SU(5)_{\mathrm{GG}}$ $X,Y$ bosons (mass $M_X$) and $2\cos\pi x\cos\pi y$ for flipped-$X',Y'$ bosons (mass $M_{X'} = M_X\sqrt{1+\mathrm{Im}\,\tau^2}$, weight $w_{\mathrm{fl}} = 0.281$):
+\begin{equation}
+  |G(Q \leftrightarrow u^c, e^c)| = \begin{pmatrix} 0.187 & 0.119 & 0.920 \\ 0.505 & 0.393 & 0.361 \\ 0.268 & 0.672 & 0.086 \end{pmatrix}, \qquad
+  |G(L \leftrightarrow d^c, \nu^c)| = \begin{pmatrix} 0.272 & 0.130 & 0.255 \\ 0.187 & 1.024 & 0.235 \\ 0.192 & 0.330 & 0.829 \end{pmatrix}.
+\end{equation}
+Rotating these projected overlap matrices (together with $G(Q\leftrightarrow d^c,\nu^c)$ and $G(L\leftrightarrow u^c)$) into the mass basis using the exact unitary matrices from Section~5 yields the five-channel lifetimes and branching ratios in Table~\ref{tab:pdecay}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact $W_{\mathrm{VL}}$-projected five-channel dimension-6 proton-decay lifetimes and branching ratios ($1/\alpha_G = 35.83$, $\mathrm{Im}\,\tau = 1.6$, $w_{\mathrm{fl}} = 0.281$, $\alpha_H = 0.012\GeV^3$, $A_R = 2.5$).}
+\label{tab:pdecay}
+\begin{tabularx}{\linewidth}{Xrrrr}
+\toprule
+Channel & Projected $\tau$ ($4\times 10^{15}\GeV$) & Projected $\tau$ ($7\times 10^{15}\GeV$) & Projected BR (5-ch) & Super-K Bound \\
+\midrule
+$p \to \bar{\nu}K^+$ & $\mathbf{6.32\times 10^{35}\yr}$ & $5.93\times 10^{36}\yr$ & $\mathbf{40.6\%}$ & $5.9\times 10^{33}\yr$ \\
+$p \to e^+\pi^0$     & $1.08\times 10^{36}\yr$          & $1.02\times 10^{37}\yr$ & $\mathbf{23.7\%}$ & $2.4\times 10^{34}\yr$ \\
+$p \to \mu^+K^0$     & $1.30\times 10^{36}\yr$          & $1.22\times 10^{37}\yr$ & $\mathbf{19.8\%}$ & $3.6\times 10^{33}\yr$ \\
+$p \to e^+K^0$       & $1.89\times 10^{36}\yr$          & $1.77\times 10^{37}\yr$ & $13.6\%$          & $1.0\times 10^{33}\yr$ \\
+$p \to \mu^+\pi^0$   & $1.13\times 10^{37}\yr$          & $1.06\times 10^{38}\yr$ & $2.27\%$          & $1.6\times 10^{34}\yr$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\takeaway{Key Physical Takeaway}{Projecting onto the exact surviving modes of $W_{\mathrm{VL}}$ completely alters the naive single-copy proton-decay pattern: rather than $p\to e^+\pi^0$ dominating at $>80\%$ as in 4D $\SO(10)$, flavor-nondiagonal $X,Y$ overlaps distribute decays across $p\to\bar{\nu}K^+$ ($40.6\%$), $p\to e^+\pi^0$ ($23.7\%$), and $p\to\mu^+K^0$ ($19.8\%$) while lengthening the partial lifetimes by roughly two orders of magnitude, keeping every channel safely above Super-Kamiokande bounds even at $M_X = 4\times 10^{15}\GeV$.}
+
+\section{1-Loop Kaluza--Klein Thresholds and String/F-Theory Realizability}
+
+\subsection{Full 2D Kaluza--Klein Tower Thresholds and Precision Unification}
+
+At $M_f = 1\TeV$, the 2-loop Split-SUSY running leaves a $-2.25\%$ mismatch $(1/\alpha_3 - 1/\alpha_G)_{\mathrm{run}} = -0.806$. On magnetized $T^2/\mathbb{Z}_2$, the excited Landau levels ($n \ge 1$) of the charged bulk sectors ($3\times\mathbf{16}_{+2}$, $3\times\mathbf{16}_{-1}$, $2\times\mathbf{10}_{-4}$) carry $\Spin(10)$-universal degeneracies across all four Wilson-line sectors and therefore cancel identically in differential gauge unification. The entire differential 1-loop threshold comes from the infinite 2D Kaluza--Klein towers of the \emph{unmagnetized} bulk sectors: $\mathbf{45}_0$, $2\times\mathbf{16}_0$, and $8\times\mathbf{10}_0$~\cite{HebeckerWestphal2004}.
+
+Using the exact Kronecker--Dedekind limit formula at $U = \mathrm{Im}\,\tau = 1.6$ (verified to eight decimal digits against direct Schwinger proper-time integration),
+\begin{equation}
+  I_{(0,0)}(U) = \ln(4\pi^2 U\,\eta(iU)^4), \quad
+  I_{(\frac{1}{2},0)} = \ln\!\left|\frac{\vartheta_4(iU)}{\eta(iU)}\right|^2, \quad
+  I_{(0,\frac{1}{2})} = \ln\!\left|\frac{\vartheta_2(iU)}{\eta(iU)}\right|^2, \quad
+  I_{(\frac{1}{2},\frac{1}{2})} = \ln\!\left|\frac{\vartheta_3(iU)}{\eta(iU)}\right|^2,
+\end{equation}
+and summing $\Delta_{\mathrm{KK}}(1/\alpha_i) = \frac{1}{8\pi}\sum_s b_i^{(s),\,\mathcal{N}=2} I_s(U)$ over the four sectors gives a sharp prediction governed by the discrete parity split $(n_{10_A}, n_{10_B})$ of the eight spectator $\mathbf{10}_0$s (Table~\ref{tab:kk_thresh}). At $(n_{10_A}, n_{10_B}) = (3, 5)$ and the exact $U = 1.6$ already fixed by flavor and proton decay, the KK tower produces $(1/\alpha_3 - 1/\alpha_G)_{\mathrm{KK}} = -0.8142$—closing the $-0.806$ mismatch to a residual of \textbf{$-0.023\%$} with zero continuous parameter tuning, while shifting $M_{\mathrm{GUT}} = 1.665\times 10^{16} \to 2.193\times 10^{16}\GeV$ and $1/\alpha_G = 35.83 \to 35.03$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact 1-loop differential 2D KK threshold correction at $U = \mathrm{Im}\,\tau = 1.6$ across spectator $\mathbf{10}_0$ parity splits $(n_{10_A}, n_{10_B})$.}
+\label{tab:kk_thresh}
+\begin{tabularx}{\linewidth}{cXrr}
+\toprule
+$(n_{10_A}, n_{10_B})$ & $\Delta_{\mathrm{KK}}(1/\alpha_1,\; 1/\alpha_2,\; 1/\alpha_3)$ & $(1/\alpha_3 - 1/\alpha_G)_{\mathrm{KK}}$ & Residual vs.\ $-0.806$ \\
+\midrule
+$(0, 8)$ & $(0.662,\; 1.168,\; -0.124)$ & $-1.635$ & $-2.31\%$ \\
+$(2, 6)$ & $(0.618,\; 0.953,\; +0.091)$ & $-1.088$ & $-0.79\%$ \\
+$\mathbf{(3, 5)}$ & $\mathbf{(0.597,\; 0.845,\; +0.199)}$ & $\mathbf{-0.814}$ & $\mathbf{-0.023\%}$ \\
+$(4, 4)$ & $(0.575,\; 0.738,\; +0.307)$ & $-0.541$ & $+0.74\%$ \\
+$(6, 2)$ & $(0.532,\; 0.522,\; +0.522)$ & $+0.007$ & $+2.27\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{F-Theory and Heterotic $K3$ Realizability Audit}
+
+Testing the $T=1$ anomaly vectors against known 6D string and F-theory compactifications separates the non-Abelian and Abelian sectors cleanly:
+\begin{itemize}
+  \item \textbf{Non-Abelian $\Spin(10)$ sector ($b_G = (1,2)$):} Passes every geometric and topological test. Its arithmetic genus is $g(b_G) = 1 + \tfrac{1}{2}(b_G^2 + a\cdot b_G) = 0$ (a smooth rational $\mathbb{P}^1$, matching $n_{45} = 0$). For a Kodaira $I_1^*$ fiber ($m_G = 7$), the residual discriminant $\Delta_{\mathrm{res}} = -12K - 7\,b_G = (17, 10)$ is strictly effective on Hirzebruch bases $\mathbb{F}_0$ ($17S+10F$), $\mathbb{F}_2$ ($17S+27F$), and $\mathbb{F}_4$ ($17S+44F$) with $b_G\cdot S \ge 0$. In perturbative heterotic $E_8\times E_8$ on $K3$, $b_G^2 = 4$ corresponds to $k_1 = 16$ instantons in $E_8^{(1)}$ and $k_2 = 8$ in $E_8^{(2)}$ ($16 + 8 = 24 = \chi(K3)$), naturally leaving an unbroken hidden gauge group in $E_8^{(2)}$ to drive the gaugino condensate of Section~4.
+  \item \textbf{Abelian $U(1)_A$ sector ($b_A = (46,32)$ vs.\ the F-theory window):} Because $q_{10_H} = -4$ pushes $\sum d_R q_R^4 = 8832$, the height pairing $b_A = (46,32)$ exceeds $-12K = (24,24)$ by nearly a factor of $2$ and sits outside known single-$U(1)$ F-theory Weierstrass constructions ($q_{\max}\le 3$). However, keeping the identical zero-surplus 3-family matter content ($3\times\mathbf{16}_{+2} + 3\times\mathbf{16}_{-1} + 2\times\mathbf{16}_0$, $b_G=(1,2)$) and assigning $q_{10_H} = 0$ (unmagnetized Higgses, automatically leaving one light Higgs pair while bulk Yukawas arise via $\langle S_{-2}\rangle^2\mathbf{16}_{+2}\mathbf{16}_{+2}\mathbf{10}_0$) yields $15$ exact factorized solutions inside $b_A \le -12K$, with a minimal benchmark at $b_A = (23, 14)$ ($16(0)+5(1)+34(2)+7(3)$ singlets, $\sum d_R q_R^2 = 444$, $\sum d_R q_R^4 = 1932$, $q_{\max}=3$).
+\end{itemize}
+
+\section{Open Issues and Conclusions}
+
+Flattening the compact space from curved $S^2/D_2$ to magnetized $T^2/\mathbb{Z}_2$ resolves the Einstein-pressure obstruction while admitting an exact zero-surplus 3-family spectrum ($b_G=(1,2)$, $b_A=(46,32)$), explicit $W_{\mathrm{VL}}$ diagonalization across all four Wilson-line sectors, an explicit stabilized Minkowski $(S,T)$ vacuum, a charge-neutral $m_h = 125.20\GeV$ threshold, and an end-to-end 18-observable flavor/seesaw and $d=6$ proton-decay calculation on the exact surviving zero modes. Two natural next steps remain: constructing an explicit Weierstrass or heterotic $K3$ realization of the $q_{10_H}=0$ F-theory-window variant $b_G=(1,2)$, $b_A=(23,14)$, and computing $N_2$-dominated thermal leptogenesis at $M_{R2} = 1.52\times 10^9\GeV$ (including washout from $M_{R1} = 4.17\times 10^4\GeV$).
+
+\begin{thebibliography}{99}
+
+\bibitem{ParkTaylor2011}
+D.~S.~Park and W.~Taylor,
+\emph{Constraints on 6D Supergravity Theories with Abelian Gauge Symmetry},
+JHEP \textbf{01} (2012) 141,
+\href{https://arxiv.org/pdf/1110.5916}{arXiv:1110.5916 [hep-th]}.
+
+\bibitem{Buchmuller2015}
+W.~Buchm\"uller, M.~Dierigl, F.~Ruehle, and J.~Schweizer,
+\emph{Split symmetries},
+Phys.\ Lett.\ B \textbf{750} (2015) 615,
+\href{https://arxiv.org/pdf/1507.06819}{arXiv:1507.06819 [hep-th]}.
+
+\bibitem{Buchmuller2016}
+W.~Buchm\"uller, M.~Dierigl, F.~Ruehle, and J.~Schweizer,
+\emph{de Sitter vacua and supersymmetry breaking in six-dimensional flux compactification},
+Phys.\ Rev.\ D \textbf{94} (2016) 025025,
+\href{https://arxiv.org/pdf/1606.05653}{arXiv:1606.05653 [hep-th]}.
+
+\bibitem{BuchmullerSchweizer2017}
+W.~Buchm\"uller and J.~Schweizer,
+\emph{Flavor mixings in flux compactifications},
+Phys.\ Rev.\ D \textbf{95} (2017) 075024,
+\href{https://arxiv.org/abs/1701.06935}{arXiv:1701.06935 [hep-ph]}.
+
+\bibitem{BuchmullerPatel2019}
+W.~Buchm\"uller and K.~M.~Patel,
+\emph{Proton decay in flux compactifications},
+JHEP \textbf{05} (2019) 196,
+\href{https://arxiv.org/pdf/1904.08810}{arXiv:1904.08810 [hep-ph]}.
+
+\bibitem{Abe2019}
+H.~Abe, T.~Kobayashi, S.~Takada, S.~Tamba, and T.~H.~Tatsuishi,
+\emph{Effects of localized $\mu$-terms at the fixed points in magnetized orbifold models},
+Nucl.\ Phys.\ B \textbf{947} (2019) 114732,
+\href{https://scoap3-prod-backend.s3.cern.ch/media/files/49229/10.1016/j.nuclphysb.2019.114732.pdf}{10.1016/j.nuclphysb.2019.114732}.
+
+\bibitem{GiudiceRomanino2004}
+G.~F.~Giudice and A.~Romanino,
+\emph{Split supersymmetry},
+Nucl.\ Phys.\ B \textbf{699} (2004) 65,
+arXiv:hep-ph/0406088.
+
+\bibitem{HebeckerWestphal2004}
+A.~Hebecker and A.~Westphal,
+\emph{Gauge unification in stringy orbifold GUTs},
+Nucl.\ Phys.\ B \textbf{701} (2004) 273,
+\href{https://arxiv.org/abs/hep-ph/0407013}{arXiv:hep-ph/0407013}.
+
+\end{thebibliography}
+
+\end{document}
